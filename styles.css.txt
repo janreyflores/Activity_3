@@ -1,0 +1,139 @@
+/* ---- Base / Reset-ish ---- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+:root {
+  --max-w: 1100px;
+  --gap: 1rem;
+  --bg: #0f172a;        /* slate-900 */
+  --card: #0b1229;      /* deeper slate */
+  --text: #e2e8f0;      /* slate-200 */
+  --muted: #94a3b8;     /* slate-400 */
+  --brand: #6366f1;     /* indigo-500 */
+  --border: #1f2a44;    /* slate-800 */
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  color: var(--text);
+  background: radial-gradient(1100px 600px at 80% -10%, #1e293b 10%, #0b1229 50%, #090f22 100%), var(--bg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  line-height: 1.5;
+}
+
+.container {
+  width: min(100% - 2rem, var(--max-w));
+  margin-inline: auto;
+}
+
+/* ---- Header & Nav ---- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+  background: color-mix(in oklab, #0b1229 75%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .container {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0.75rem 0;
+}
+
+.site-header h1 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.nav-toggle {
+  justify-self: end;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+}
+
+.site-nav {
+  grid-column: 1 / -1;
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.site-nav.open { display: flex; }
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+}
+.site-nav a:hover { background: #111a35; }
+
+/* Show inline nav on medium+ screens */
+@media (min-width: 768px) {
+  .nav-toggle { display: none; }
+  .site-header .container {
+    grid-template-columns: auto 1fr;
+  }
+  .site-nav {
+    display: flex !important;
+    justify-self: end;
+    grid-column: auto;
+  }
+}
+
+/* ---- Main Layout (Grid) ---- */
+.layout {
+  display: grid;
+  gap: var(--gap);
+  padding-block: 1.25rem;
+}
+
+/* Mobile-first: single column */
+.content,
+.sidebar {
+  background: color-mix(in oklab, var(--card) 92%, #000 8%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+/* Tablet and up: two columns with sidebar on the right */
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: 2fr 1fr; /* content | sidebar */
+    align-items: start;
+  }
+}
+
+/* Desktop and up: refine spacing */
+@media (min-width: 1024px) {
+  .layout { gap: 1.25rem; }
+  .content, .sidebar { padding: 1.25rem; }
+}
+
+/* ---- Typography ---- */
+h2, h3 { margin-top: 0; }
+p { color: var(--muted); }
+ul { margin: 0; padding-left: 1.1rem; }
+
+/* ---- Footer ---- */
+.site-footer {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  background: color-mix(in oklab, #0b1229 70%, transparent);
+}
+.site-footer .container {
+  padding: 1rem 0;
+  color: var(--muted);
+  text-align: center;
+}
